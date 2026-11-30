@@ -275,7 +275,7 @@ export default function CatalogoView({ productosFiltrados, productosPaginados, b
       return {
         id,
         nombre: String(c.label || c.nombre || capitalizar(String(c.id).replace(/_/g, ' '))).toUpperCase(),
-        imagen: '',
+        imagen: String(c.imagen_url || '').trim(),
         descripcion: deFabrica?.descripcion || ''
       };
     });
@@ -699,7 +699,7 @@ export default function CatalogoView({ productosFiltrados, productosPaginados, b
           const count = marca.id === 'todos' ? productosFiltrados.length : conteosGlobales[marca.id.toLowerCase()]?.total || 0;
             
           return (
-            <div key={marca.id} className={`card-marca ${esActiva ? 'activa' : ''}`} style={{ background: `linear-gradient(135deg, ${COLORES_PASTEL[idx % COLORES_PASTEL.length]}, ${COLORES_PASTEL[(idx + 1) % COLORES_PASTEL.length]})` }} onClick={() => manejarSeleccionCategoria(marca.id)}>
+            <div key={marca.id} className={`card-marca ${esActiva ? 'activa' : ''}`} style={marca.imagen ? { backgroundImage: `url('${marca.imagen}')`, backgroundSize: 'cover', backgroundPosition: 'center' } : { background: `linear-gradient(135deg, ${COLORES_PASTEL[idx % COLORES_PASTEL.length]}, ${COLORES_PASTEL[(idx + 1) % COLORES_PASTEL.length]})` }} onClick={() => manejarSeleccionCategoria(marca.id)}>
               <span style={{ fontSize: '0.7rem', color: '#fbbf24', fontWeight: '800', textTransform: 'uppercase' }}>{marca.descripcion}</span>
               <h3 style={{ margin: '4px 0 2px 0', fontSize: '1.05rem', fontWeight: '900', color: '#fff', lineHeight: 1.2 }}>{marca.nombre}</h3>
               <span style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.8)', fontWeight: '600' }}>{count} PRODUCTOS</span>
@@ -793,7 +793,7 @@ export default function CatalogoView({ productosFiltrados, productosPaginados, b
             <div className="grid-subcategorias-visual">
               {subcategoriasVisualesConConteo.map((sub, idx) => (
                 <div key={`visual-${sub.key}`} className="card-subcat-visual" onClick={() => manejarSeleccionSubcategoria(categoriaActiva, sub.key)}>
-                  <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${COLORES_PASTEL[idx % COLORES_PASTEL.length]}, ${COLORES_PASTEL[(idx + 1) % COLORES_PASTEL.length]})` }} />
+                  {sub.imagen ? <img src={sub.imagen} alt={sub.label} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', background: `linear-gradient(135deg, ${COLORES_PASTEL[idx % COLORES_PASTEL.length]}, ${COLORES_PASTEL[(idx + 1) % COLORES_PASTEL.length]})` }} />}
                   <div className="titulo-subcat-visual">
                     <h4 style={{ margin: 0, fontSize: '0.9rem', fontWeight: '800', color: '#1f2937', textTransform: 'uppercase' }}>{sub.label}</h4>
                     <span style={{ fontSize: '0.75rem', color: azulModerno, fontWeight: '700' }}>{sub.count} PRODUCTOS</span>
@@ -811,7 +811,7 @@ export default function CatalogoView({ productosFiltrados, productosPaginados, b
                 style={{ borderColor: subsubcategoriaActiva === 'todos' ? azulModerno : undefined, borderWidth: subsubcategoriaActiva === 'todos' ? 2 : undefined, boxShadow: subsubcategoriaActiva === 'todos' ? `0 0 0 3px ${azulModerno}30` : undefined }}
                 onClick={() => manejarSeleccionSubcategoria(categoriaActiva, subcategoriaActiva)}
               >
-                <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${COLORES_PASTEL[0]}, ${COLORES_PASTEL[1]})` }} />
+                {subsubVisualesConConteo[0].imagen ? <img src={subsubVisualesConConteo[0].imagen} alt="Todos" loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', background: `linear-gradient(135deg, ${COLORES_PASTEL[0]}, ${COLORES_PASTEL[1]})` }} />}
                 <div className="titulo-subcat-visual">
                   <h4 style={{ margin: 0, fontSize: '0.9rem', fontWeight: '800', color: '#1f2937', textTransform: 'uppercase' }}>Todos</h4>
                   <span style={{ fontSize: '0.75rem', color: azulModerno, fontWeight: '700' }}>{totalSubcategoriaActiva} PRODUCTOS</span>
@@ -826,7 +826,7 @@ export default function CatalogoView({ productosFiltrados, productosPaginados, b
                     style={{ borderColor: activo ? azulModerno : undefined, borderWidth: activo ? 2 : undefined, boxShadow: activo ? `0 0 0 3px ${azulModerno}30` : undefined }}
                     onClick={() => manejarSeleccionSubsubcategoria(categoriaActiva, subcategoriaActiva, sub.key)}
                   >
-                    <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg, ${COLORES_PASTEL[idx % COLORES_PASTEL.length]}, ${COLORES_PASTEL[(idx + 1) % COLORES_PASTEL.length]})` }} />
+                    {sub.imagen ? <img src={sub.imagen} alt={sub.label} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} /> : <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', background: `linear-gradient(135deg, ${COLORES_PASTEL[idx % COLORES_PASTEL.length]}, ${COLORES_PASTEL[(idx + 1) % COLORES_PASTEL.length]})` }} />}
                     <div className="titulo-subcat-visual">
                       <h4 style={{ margin: 0, fontSize: '0.9rem', fontWeight: '800', color: '#1f2937', textTransform: 'uppercase' }}>{sub.label}</h4>
                       <span style={{ fontSize: '0.75rem', color: azulModerno, fontWeight: '700' }}>{sub.count} PRODUCTOS</span>

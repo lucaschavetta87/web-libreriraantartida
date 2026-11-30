@@ -2,6 +2,7 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   // Fijamos la raiz del workspace en esta carpeta.
   //
   // Sin esto, Next detecta varios package-lock.json (el repositorio de git esta

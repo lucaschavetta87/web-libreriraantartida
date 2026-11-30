@@ -91,7 +91,7 @@ export default function PortadaCategorias({ categorias, onClickCategoria }: Port
             Explorá nuestras categorías
           </h2>
           <p style={{ maxWidth: '650px', margin: '0 auto', color: '#6b7280', fontSize: '1rem', lineHeight: 1.6 }}>
-            Encontrá productos seleccionados de las marcas más queridas de la India, todos disponibles en nuestro catálogo.
+            Encontrá productos seleccionados de Librería Antártida, todos disponibles en nuestro catálogo.
           </p>
         </div>
 

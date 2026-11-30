@@ -14,7 +14,7 @@ export default function NosotrosView({ azulModerno }: NosotrosProps) {
       </h1>
       
       <p style={{ fontSize: '1.1rem', lineHeight: 1.7, color: '#4b5563', textAlign: 'center', marginBottom: '40px' }}>
-        Somos una distribuidora líder en Mendoza especializada en la venta mayorista y minorista de productos directos de la India, aromaterapia, sahumerios y artículos de bazar de primera calidad.
+        Somos Librería Antártida, una librería en Mendoza especializada en la venta mayorista y minorista de productos de librería, aromaterapia, sahumerios y artículos de bazar de primera calidad.
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '30px', marginTop: '40px' }}>

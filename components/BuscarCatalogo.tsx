@@ -161,25 +161,22 @@ export default function BuscarCatalogo({
            zonas claras de la portada. Mismo cristal que la píldora. */
         .busc-campo {
           display: flex; align-items: center; gap: 9px;
-          background: rgba(30, 28, 38, 0.72);
-          border: 1px solid rgba(255,255,255,0.14);
+          background: #f3f4f6;
+          border: 1px solid #e5e7eb;
           border-radius: 999px;
           padding: 0 16px;
           height: 44px;
-          box-shadow: 0 10px 30px -14px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.07);
-          -webkit-backdrop-filter: blur(16px) saturate(1.4);
-          backdrop-filter: blur(16px) saturate(1.4);
           transition: background-color 0.2s ease, border-color 0.2s ease;
         }
         .busc-campo:focus-within {
-          background: rgba(38, 35, 46, 0.88);
-          border-color: rgba(167,139,250,0.7);
+          background: #e5e7eb;
+          border-color: #2563eb;
         }
         .busc-campo input {
           flex: 1; min-width: 0; background: transparent; border: none; outline: none;
-          color: #fff; font-size: 0.88rem; font-family: inherit;
+          color: #151515; font-size: 0.88rem; font-family: inherit;
         }
-        .busc-campo input::placeholder { color: rgba(255,255,255,0.55); }
+        .busc-campo input::placeholder { color: #9ca3af; }
         .busc-panel {
           position: absolute; top: calc(100% + 10px); left: 0; right: 0;
           background: #ffffff;
@@ -202,7 +199,7 @@ export default function BuscarCatalogo({
       `}</style>
 
       <div className="busc-campo">
-        <FaSearch size={15} color="rgba(255,255,255,0.7)" />
+        <FaSearch size={15} color="#9ca3af" />
         <input
           ref={inputRef}
           type="text"

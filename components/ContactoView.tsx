@@ -22,7 +22,7 @@ export default function ContactoView({ azulModerno }: ContactoProps) {
           <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#111827', margin: 0 }}>Canales Directos</h3>
           
           <p style={{ display: 'flex', alignItems: 'center', gap: '15px', margin: 0, fontSize: '1.05rem', color: '#4b5563' }}>
-            <FaMapMarkerAlt color={azulModerno} size={22} /> Catamarca 44, Ciudad, Mendoza
+            <FaMapMarkerAlt color={azulModerno} size={22} /> Pasaje San Martin - Av. San Martin 1136 Local 48, Mendoza.
           </p>
           <p style={{ display: 'flex', alignItems: 'center', gap: '15px', margin: 0, fontSize: '1.05rem', color: '#4b5563' }}>
             <FaClock color={azulModerno} size={22} /> Lunes a Viernes: 09:00 a 19:00 hs
@@ -56,13 +56,13 @@ export default function ContactoView({ azulModerno }: ContactoProps) {
 
         <div style={{ height: '350px', borderRadius: '25px', overflow: 'hidden', border: '1px solid #e5e7eb', boxShadow: '0 4px 15px rgba(0,0,0,0.05)' }}>
           <iframe 
-            src="https://maps.google.com/maps?q=Catamarca%2044,%20Mendoza&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+            src="https://maps.google.com/maps?q=Pasaje%20San%20Martin%20-%20Av.%20San%20Martin%201136%20Local%2048,%20Mendoza&t=&z=15&ie=UTF8&iwloc=&output=embed" 
             width="100%" 
             height="100%" 
             style={{ border: 0 }} 
             allowFullScreen={true} 
             loading="lazy" 
-            title="Ubicación Distribuidora India"
+            title="Ubicación Librería Antártida"
           />
         </div>
       </div>

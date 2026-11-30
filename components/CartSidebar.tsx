@@ -57,6 +57,10 @@ export default function CartSidebar({
   const [telefonoCliente, setTelefonoCliente] = useState('');
   const [provincia, setProvincia] = useState('Mendoza');
   const [departamento, setDepartamento] = useState('');
+  const [localidadNueva, setLocalidadNueva] = useState('');
+  const [domicilioNuevo, setDomicilioNuevo] = useState('');
+  const [codigoPostalNuevo, setCodigoPostalNuevo] = useState('');
+  const [transporteNuevo, setTransporteNuevo] = useState('');
   const [vendedorAsignado, setVendedorAsignado] = useState('');
   const [guardando, setGuardando] = useState(false);
 
@@ -105,11 +109,23 @@ export default function CartSidebar({
       doc.setFont("helvetica", "normal");
       doc.text(`Nombre: ${nombreCliente || 'No especificado'}`, 20, 60);
       doc.text(`Teléfono: ${telefonoCliente || 'No especificado'}`, 20, 67);
+      if (localidadNueva.trim()) {
+        doc.text(`Localidad: ${localidadNueva}`, 20, 74);
+      }
+      if (domicilioNuevo.trim()) {
+        doc.text(`Domicilio: ${domicilioNuevo}`, 20, 81);
+      }
+      if (codigoPostalNuevo.trim()) {
+        doc.text(`Código Postal: ${codigoPostalNuevo}`, 20, 88);
+      }
+      if (transporteNuevo.trim()) {
+        doc.text(`Transporte: ${transporteNuevo}`, 20, 95);
+      }
       if (vendedorAsignado.trim()) {
-        doc.text(`Vendedor asignado: ${vendedorAsignado.trim()}`, 20, 74);
+        doc.text(`Vendedor asignado: ${vendedorAsignado.trim()}`, 20, localidadNueva.trim() || domicilioNuevo.trim() || codigoPostalNuevo.trim() || transporteNuevo.trim() ? 102 : 74);
       }
       
-      const yEntrega = vendedorAsignado.trim() ? 81 : 74;
+      const yEntrega = vendedorAsignado.trim() ? 110 : (localidadNueva.trim() || domicilioNuevo.trim() || codigoPostalNuevo.trim() || transporteNuevo.trim() ? 99 : 74);
       doc.text(`Entrega: ${metodoEnvio === 'envio' ? 'Envío a Domicilio' : 'Retiro en Local'}`, 20, yEntrega);
       if (metodoEnvio === 'envio') {
         doc.text(`Dirección: ${direccion}, ${departamento}, ${provincia}`, 20, yEntrega + 7);
@@ -147,7 +163,7 @@ export default function CartSidebar({
       doc.text("TOTAL ESTIMADO:", 120, startY);
       doc.text(`$ ${totalCarrito.toLocaleString('es-AR')}`, 190, startY, { align: 'right' });
 
-      doc.save("Comprobante_Pedido_India.pdf");
+      doc.save("Comprobante_Pedido_Antartida.pdf");
 
     } catch (error) {
       console.error(error);
@@ -186,7 +202,11 @@ export default function CartSidebar({
           productos: productosConVendedor,
           total: totalCarrito,
           estado: 'pendiente',
-          vendedor: vendedorFinal
+          vendedor: vendedorFinal,
+          localidad: localidadNueva.trim() || null,
+          domicilio: domicilioNuevo.trim() || null,
+          codigo_postal: codigoPostalNuevo.trim() || null,
+          transporte: transporteNuevo || null
         }]);
 
       if (errorSupabase) {
@@ -208,6 +228,18 @@ export default function CartSidebar({
       mensaje += `📱 Teléfono: ${telefonoCliente}\n`;
       if (vendedorFinal) {
         mensaje += `🧑‍💼 Vendedor asignado: ${vendedorFinal}\n`;
+      }
+      if (localidadNueva.trim()) {
+        mensaje += `📍 Localidad: ${localidadNueva.trim()}\n`;
+      }
+      if (domicilioNuevo.trim()) {
+        mensaje += `🏠 Domicilio: ${domicilioNuevo.trim()}\n`;
+      }
+      if (codigoPostalNuevo.trim()) {
+        mensaje += `📮 C.P.: ${codigoPostalNuevo.trim()}\n`;
+      }
+      if (transporteNuevo.trim()) {
+        mensaje += `🚚 Transporte: ${transporteNuevo}\n`;
       }
       mensaje += `\n`;
       
@@ -447,6 +479,27 @@ export default function CartSidebar({
                   <span style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '4px', display: 'block' }}>
                     Si ningún vendedor te atendió previamente, podés dejarlo en blanco y se asignará luego.
                   </span>
+                </div>
+                <div style={{ marginBottom: '25px' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', display: 'block', marginBottom: '5px' }}>Localidad</label>
+                  <input type="text" value={localidadNueva} onChange={e => setLocalidadNueva(e.target.value)} style={inputStyle} placeholder="Ej: Capital Federal" />
+                </div>
+                <div style={{ marginBottom: '25px' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', display: 'block', marginBottom: '5px' }}>Domicilio</label>
+                  <input type="text" value={domicilioNuevo} onChange={e => setDomicilioNuevo(e.target.value)} style={inputStyle} placeholder="Ej: Av. Siempre Viva 123" />
+                </div>
+                <div style={{ marginBottom: '25px' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', display: 'block', marginBottom: '5px' }}>Código Postal</label>
+                  <input type="text" value={codigoPostalNuevo} onChange={e => setCodigoPostalNuevo(e.target.value)} style={inputStyle} placeholder="Ej: 5500" />
+                </div>
+                <div style={{ marginBottom: '20px' }}>
+                  <label style={{ fontSize: '0.85rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', display: 'block', marginBottom: '5px' }}>Transporte</label>
+                  <select value={transporteNuevo} onChange={e => setTransporteNuevo(e.target.value)} style={{ ...inputStyle, padding: '10px' }}>
+                    <option value="">Sin transporte asignado</option>
+                    <option value="Propio">Propio</option>
+                    <option value="Tercero">Tercero</option>
+                    <option value="Correo">Correo</option>
+                  </select>
                 </div>
 
                 <h4 style={{ margin: '0 0 20px', fontSize: '1.1rem', color: '#1e293b', fontWeight: 800 }}>2. Método de Entrega</h4>

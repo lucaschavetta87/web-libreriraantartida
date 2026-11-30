@@ -42,7 +42,7 @@ interface CartSidebarProps {
   vaciarCarrito: () => void; // 👈 NUEVA PROP INTERFAZ
 }
 
-const WHATSAPP_NUMERO = '5492616408145';
+const WHATSAPP_NUMERO = '5492616630845';
 
 export default function CartSidebar({
   carrito, setMostrarCarrito, modificarCantidad, totalCarrito,

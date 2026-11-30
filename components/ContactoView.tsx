@@ -32,7 +32,7 @@ export default function ContactoView({ azulModerno }: ContactoProps) {
           </p>
 
           <a 
-            href="https://wa.me/2616408145?text=Hola!%20Quiero%20hacer%20una%20consulta"
+            href="https://wa.me/2616630845?text=Hola!%20Quiero%20hacer%20una%20consulta"
             target="_blank"
             rel="noopener noreferrer"
             style={{

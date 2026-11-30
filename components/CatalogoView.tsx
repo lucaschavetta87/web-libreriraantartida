@@ -263,11 +263,11 @@ export default function CatalogoView({ productosFiltrados, productosPaginados, b
   // Cuadros de acceso rápido de arriba del catálogo: "Todo el catálogo" + las
   // categorías. Una sola jerarquía, sin marcas ni categorías adicionales.
   const categoriasDestacadas = useMemo(() => {
-    const EN_FABRICA: Record<string, { nombre: string; imagen: string; descripcion: string }> = {
-      aromanza: { nombre: 'AROMANZA', imagen: '/imagenes/aromanza.jpg', descripcion: 'Sahumerios y esencias' },
-      sagrada_madre: { nombre: 'SAGRADA MADRE', imagen: '/imagenes/sagrada-madre.jpg', descripcion: 'Sahumerios ecológicos' },
-      ganesha: { nombre: 'AROMAS GANESHA', imagen: '/imagenes/ganesha.jpg', descripcion: 'Premium' },
-      iluminarte: { nombre: 'ILUMINARTE', imagen: '/imagenes/iluminarte.jpg', descripcion: 'Velas y fanales' }
+    const EN_FABRICA: Record<string, { nombre: string; descripcion: string }> = {
+      aromanza: { nombre: 'AROMANZA', descripcion: 'Sahumerios y esencias' },
+      sagrada_madre: { nombre: 'SAGRADA MADRE', descripcion: 'Sahumerios ecológicos' },
+      ganesha: { nombre: 'AROMAS GANESHA', descripcion: 'Premium' },
+      iluminarte: { nombre: 'ILUMINARTE', descripcion: 'Velas y fanales' }
     };
     const lista = categoriasVisibles.map((c: any) => {
       const id = String(c.id).toLowerCase();

@@ -601,7 +601,7 @@ export default function LibreriaAntartidaMendoza() {
     
     mensaje += `¿Me confirman stock total y medios de pago por favor?`;
     
-    window.open(`https://wa.me/5492614603074?text=${encodeURIComponent(mensaje)}`, '_blank');
+    window.open(`https://wa.me/5492616630845?text=${encodeURIComponent(mensaje)}`, '_blank');
   };
 
   return (
